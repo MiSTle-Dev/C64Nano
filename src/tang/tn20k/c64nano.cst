@@ -55,15 +55,15 @@ IO_PORT "mspi_hold" PULL_MODE=NONE IO_TYPE=LVCMOS33;
 
 // connection to the external BL616/M0S
 IO_LOC "pmod_companion_dout" 42; // IO10 MISO 0
-IO_PORT "pmod_companion_dout" PULL_MODE=UP IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
+IO_PORT "pmod_companion_dout" PULL_MODE=NONE IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
 IO_LOC "pmod_companion_din" 41; // IO11 MOSI 1
-IO_PORT "pmod_companion_din" PULL_MODE=UP IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
+IO_PORT "pmod_companion_din" PULL_MODE=NONE IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
 IO_LOC "pmod_companion_ss" 56;  // IO12 CSn 2
 IO_PORT "pmod_companion_ss" PULL_MODE=UP IO_TYPE=LVCMOS33 BANK_VCCIO=3.3; 
 IO_LOC "pmod_companion_clk" 54; // IO13 SCK 3
-IO_PORT "pmod_companion_clk" PULL_MODE=UP IO_TYPE=LVCMOS33 BANK_VCCIO=3.3; 
+IO_PORT "pmod_companion_clk" PULL_MODE=NONE IO_TYPE=LVCMOS33 BANK_VCCIO=3.3; 
 IO_LOC "pmod_companion_intn" 51; // IO14 IRQn 4
-IO_PORT "pmod_companion_intn" PULL_MODE=UP IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
+IO_PORT "pmod_companion_intn" PULL_MODE=NONE IO_TYPE=LVCMOS33 BANK_VCCIO=3.3;
 //IO_LOC "m0s[5]" 48; //spare/IO15
 //IO_PORT "m0s[5]" PULL_MODE=NONE IO_TYPE=LVCMOS33;
 

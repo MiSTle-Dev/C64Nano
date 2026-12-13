@@ -462,6 +462,7 @@ signal system_digimax   : unsigned(1 downto 0) := (others => '0');
 signal ioe_we, iof_we   : std_logic;
 signal old_ioe, old_iof : std_logic;
 signal pc2_n_o_d        : std_logic;
+signal btn_captured     : std_logic := '0';
 
 constant RAM_ADDR      : unsigned(24 downto 0) := 25x"0000000";-- System RAM: 64k
 constant CRM_ADDR      : unsigned(24 downto 0) := 25x"0010000";-- Cartridge RAM: 64k
@@ -499,23 +500,25 @@ end component;
 
 begin
 
-  process (pll_locked_pal)
+  process (clk)
   begin
-    if rising_edge(pll_locked_pal) then
-      boot_button_detected <= '1' when key_user = '1' or key_reset = '1' else '0';
+    if rising_edge(clk) then
+      if btn_captured = '0' and pll_locked_pal = '1' then
+        boot_button_detected <= key_user or key_reset;
+        btn_captured <= '1';
+      end if;
     end if;
   end process;
 
 -- enable JTAG if any button has been pressed during boot and also once
 -- the external FPGA Companion has been seen
-  jtagseln <= '1' when (not pll_locked_pal or boot_button_detected or spi_ext or bl616_jtagsel) = '0' else '0';
+  jtagseln <= not (not pll_locked_pal or boot_button_detected or spi_ext or bl616_jtagsel);
 
   spi_io_din <= spi_dat;
   spi_io_ss <= spi_csn;
   spi_io_clk <= spi_sclk;
   spi_dir <= spi_io_dout;
   spi_irqn <=  spi_intn;
---spi_irqn <= uart_tx_i when spi_ext = '1' else spi_intn;
 
   io <= (others => 'Z');
 
