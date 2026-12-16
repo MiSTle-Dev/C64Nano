@@ -160,7 +160,7 @@ begin
     write_t2c_h <= '1' when addr = X"9" and wen='1' and falling = '1' else '0';
 
     ca1_event <= (ca1_c xor ca1_d) and (ca1_d xor ca1_edge_select);
-    ca2_event <= (ca2_c xor ca2_d) and (ca2_d xor ca2_edge_select);
+    ca2_event <= (ca2_c xor ca2_d) and (ca2_d xor ca2_edge_select) and not ca2_is_output;
     cb1_event <= (cb1_c xor cb1_d) and (cb1_d xor cb1_edge_select);
     cb2_event <= (cb2_c xor cb2_d) and (cb2_d xor cb2_edge_select);
 

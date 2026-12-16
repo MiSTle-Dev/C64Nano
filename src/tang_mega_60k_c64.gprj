@@ -5,9 +5,9 @@
     <Version>5</Version>
     <Device name="GW5AT-60B" pn="GW5AT-LV60PG484AC1/I0">gw5at60b-002</Device>
     <FileList>
+        <File path="am29f040.sv" type="file.verilog" enable="1"/>
         <File path="c1541/mist_sd_card.sv" type="file.verilog" enable="1"/>
         <File path="cartridge.sv" type="file.verilog" enable="1"/>
-        <File path="dualshock2.v" type="file.verilog" enable="1"/>
         <File path="gen_uart.v" type="file.verilog" enable="1"/>
         <File path="gowin_dpb/gowin_dpb_track_buffer_b.v" type="file.verilog" enable="1"/>
         <File path="gowin_dpb/gowin_dpb_trkbuf.v" type="file.verilog" enable="1"/>

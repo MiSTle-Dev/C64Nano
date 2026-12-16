@@ -867,7 +867,7 @@ port map (
 cass_motor <= cpuIO(5);
 cass_write <= cpuIO(3);
 
-ramDout <= cpuDo;
+ramDout <= lastVicDi when cpuAddr(15 downto 1) = 0 and dma_active = '0' else cpuDo;
 ramAddr <= systemAddr;
 ramWE   <= systemWe when sysCycle >= CYCLE_CPU0 else '0';
 ramCE   <= cs_ram when sysCycle = CYCLE_VIC0 or cpu_cyc = '1' else '0';
