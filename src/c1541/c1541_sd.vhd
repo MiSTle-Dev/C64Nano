@@ -83,9 +83,11 @@ signal c1541_logic_dout  : std_logic_vector(7 downto 0); -- data to write
 signal mode   : std_logic;                    -- read/write
 signal mode_r : std_logic;                    -- read/write
 signal stp    : unsigned(1 downto 0);         -- stepper motor control
+signal stp_slv : std_logic_vector(1 downto 0);
 signal stp_r  : unsigned(1 downto 0);         -- stepper motor control
 signal mtr    : std_logic ;                   -- stepper motor on/off
 signal freq   : unsigned(1 downto 0);         -- motor (gcr_bit) frequency
+signal freq_slv : std_logic_vector(1 downto 0);
 signal sync_n : std_logic;                    -- reading SYNC bytes
 signal byte_n : std_logic;                    -- byte ready
 signal act    : std_logic;                    -- activity LED
@@ -143,9 +145,9 @@ tr00_sense_n <='0' when new_track_num_dbl = to_unsigned(0, new_track_num_dbl'len
     di              => c1541_logic_din,  -- data read 
     do              => c1541_logic_dout, -- data to write
     mode            => mode,     -- read/write
-    std_logic_vector(stp) => stp,      -- stepper motor control
+    stp             => stp_slv,      -- stepper motor control
     mtr             => mtr,      -- motor on/off
-    std_logic_vector(freq) => freq,     -- motor frequency
+    freq            => freq_slv,     -- motor frequency
     sync_n          => sync_n,   -- reading SYNC bytes
     byte_n          => byte_n,   -- byte ready
     wps_n           => not wps_flag,      -- write-protect sense (0 = protected)
@@ -157,6 +159,8 @@ tr00_sense_n <='0' when new_track_num_dbl = to_unsigned(0, new_track_num_dbl'len
     c1541rom_data   => c1541rom_data,
     c1541rom_cs     => c1541rom_cs
   );
+stp <= unsigned(stp_slv);
+freq <= unsigned(freq_slv);
 
 floppy : entity work.gcr_floppy
 port map

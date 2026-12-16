@@ -79,6 +79,7 @@ localparam STATE_LAST      = 3'd7;   // last state in cycle
 
 logic [2:0] q = '0;
 logic last_ce = 0, last_refresh = 0;
+logic [4:0] reset = 5'h1f;
 always_ff @(posedge clk) begin
     last_ce <= ce;
     last_refresh <= refresh;
@@ -91,7 +92,6 @@ end
 // ---------------------------------------------------------------------
 // --------------------------- startup/reset ---------------------------
 // ---------------------------------------------------------------------
-logic [4:0] reset = 5'h1f;
 always_ff @(posedge clk) begin
     if(!reset_n)
         reset <= 5'h1f;

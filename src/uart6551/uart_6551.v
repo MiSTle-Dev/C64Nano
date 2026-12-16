@@ -64,6 +64,11 @@ input		[7:0]	serial_data_in;
 
 
 wire	[7:0]		STATUS_REG;
+wire [3:0] serial_data_in_space;
+wire [23:0] bitrate;
+wire [3:0] databits;
+wire [1:0] parity;
+wire [1:0] stopbits;
 reg		[7:0]		CTL_REG = 8'd0;
 reg		[7:0]		CMD_REG = 8'd0;
 reg					OVERRUN = 1'b0;
@@ -116,7 +121,6 @@ reg serial_cpu_data_read;
 wire [7:0] serial_data_in_cpu;
 wire	   serial_data_in_empty;
 wire [3:0] serial_data_in_used;
-wire [3:0] serial_data_in_space;
 wire	   uart_rx_busy;
 
 // As long as "rx busy" the same previous byte can still be read from the
@@ -162,7 +166,7 @@ assign serial_status_out = {
 	databits, parity, stopbits };
 
 // --- export bit rate based on 6551 config ---
-wire [23:0] bitrate = 
+assign bitrate =
 	(CTL_REG[3:0] == 4'hf)?24'd38400:       // 38400 bit/s
 	(CTL_REG[3:0] == 4'he)?24'd19200:       // 19200 bit/s
 	(CTL_REG[3:0] == 4'hd)?24'd9600:        // 9600 bit/s
@@ -183,9 +187,9 @@ wire [23:0] bitrate =
 // timer to simulate the timing behaviour of a serial transmitter by
 // reporting "tx buffer not empty" for about one byte time after each byte
 // being requested to be sent
-wire [1:0] parity = 2'h0;
-wire [1:0] stopbits = 2'h0;
-wire [3:0] databits = 4'd8;
+assign parity = 2'h0;
+assign stopbits = 2'h0;
+assign databits = 4'd8;
 wire [7:0] timerd_set_data =
 	(CTL_REG[3:0] == 4'hf)?8'h01:  // 38400 bit/s
 	(CTL_REG[3:0] == 4'he)?8'h02:  // 19200 bit/s

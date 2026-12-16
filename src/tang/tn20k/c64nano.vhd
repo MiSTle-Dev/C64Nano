@@ -328,6 +328,7 @@ signal io_cycleD       : std_logic;
 signal ioctl_wr        : std_logic;
 signal ioctl_data      : unsigned(7 downto 0);
 signal ioctl_addr      : unsigned(22 downto 0);
+signal loader_ioctl_addr : std_logic_vector(24 downto 0);
 signal cid             : unsigned(7 downto 0);
 -- crt loader
 signal erase_to        : unsigned(4 downto 0);
@@ -1711,11 +1712,13 @@ port map (
   sd_img_size       => sd_img_size,
 
   ioctl_download    => ioctl_download,
-  ioctl_addr(22 downto 0) => ioctl_addr,
+  ioctl_addr        => loader_ioctl_addr,
   ioctl_dout        => ioctl_data,
+  ioctl_rd          => open,
   ioctl_wr          => ioctl_wr,
   ioctl_wait        => ioctl_req_wr or reset_wait
 );
+ioctl_addr <= unsigned(loader_ioctl_addr(22 downto 0));
 
 process(clk_sys)
 begin

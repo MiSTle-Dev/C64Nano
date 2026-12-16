@@ -75,6 +75,7 @@ logic        IOF_wr_ena;
 
 logic        exrom_overide;
 logic        game_overide;
+logic        force_ultimax;
 assign     {exrom, game} = force_ultimax ? 2'b10 : {exrom_overide, game_overide};
 
 logic        old_loading;
@@ -153,7 +154,7 @@ logic allow_bank;
 logic reu_map;
 logic clock_port;
 logic rom_kbb;
-logic force_ultimax;
+
 logic ezrom_en;
 logic init_n = 0;
 logic allow_freeze = 0;

@@ -38,6 +38,10 @@ localparam NOISE_TTL_8580 = 24'h950000;
 wire test_ctrl     = control[3];
 wire ringmod_ctrl  = control[2];
 wire sync_ctrl     = control[1];
+wire [7:0] envelope;
+reg [23:0] oscillator;
+reg [7:0] wave_out;
+reg signed [21:0] dca_out;
 
 // Signal Assignments
 assign osc_msb_out = oscillator[23];
@@ -46,7 +50,6 @@ assign osc_out     = wave_out;
 assign env_out     = envelope;
 
 // Envelope Instantiation
-wire [7:0] envelope;
 sid_envelope adsr
 (
 	.clock(clock),
@@ -59,7 +62,6 @@ sid_envelope adsr
 );
 
 // Phase Accumulating Oscillator
-reg  [23:0] oscillator;
 reg         osc_msb_in_prv;
 always @(posedge clock) begin
 	reg test_delay;
@@ -170,11 +172,10 @@ sid_dac #(.BITS (8)) envelope_dac
 );
 
 // for OSC3 readback
-reg [7:0] wave_out;
 always @(posedge clock) if(ce_1m) wave_out <= norm[11:4] | comb;
 
 // DAC with floating input simulation
-reg signed [21:0] dca_out;
+
 reg        [23:0] keep_cnt;
 reg signed  [8:0] env_dac;
 reg signed [12:0] dac_out;
