@@ -22,9 +22,10 @@ if {[file exists work]} {
 vlib work
 vmap work work
 
-vlog -work work -sv -sv17compat "../../tb/prim_sim.v"
+vlog -work work -sv -sv17compat "../../tb/prim_sim.v" \
+"../../tb/sdram64_model.sv"
 
-vlog -work work -sv -sv17compat -suppress 2388,13282,13294 \
+vlog -work work -sv -sv17compat \
 "../../src/c1541/mist_sd_card.sv" \
 "../../src/gen_uart.v" \
 "../../src/gowin_dpb/gowin_dpb_track_buffer_b.v" \
